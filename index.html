@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Product Landing Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  /* ── CONFIG: change these to match your brand ── */
+  :root {
+    --brand: #1a1a2e;
+    --accent: #c8a96e;
+    --accent-light: #f5efe6;
+    --text: #1a1a2e;
+    --muted: #7a7a8a;
+    --bg: #faf9f7;
+    --white: #ffffff;
+    --border: #e8e4dc;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 600;
+    color: var(--brand); letter-spacing: -0.3px;
+    cursor: pointer;
+  }
+  .logo span { color: var(--accent); }
+  .header-cta {
+    background: var(--accent); color: var(--white);
+    border: none; border-radius: 6px;
+    padding: 10px 22px; font-size: 14px; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: opacity .2s;
+  }
+  .header-cta:hover { opacity: .85; }
+
+  /* ── MAIN PRODUCT SECTION ── */
+  .product-section {
+    max-width: 1100px; margin: 0 auto;
+    padding: 48px 5vw 40px;
+    display: grid; grid-template-columns: 1fr 380px; gap: 48px;
+  }
+  @media(max-width: 800px) {
+    .product-section { grid-template-columns: 1fr; gap: 24px; padding: 24px 4vw; }
+  }
+
+  /* Gallery */
+  .gallery-main {
+    aspect-ratio: 4/3; background: var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    position: relative; cursor: zoom-in;
+  }
+  .gallery-main img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .4s ease;
+  }
+  .gallery-main:hover img { transform: scale(1.03); }
+  .gallery-main .badge {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--accent); color: var(--white);
+    font-size: 12px; font-weight: 500; letter-spacing: .5px;
+    padding: 4px 12px; border-radius: 4px;
+  }
+  .gallery-thumbs {
+    display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap;
+  }
+  .thumb {
+    width: 80px; height: 60px; border-radius: 6px;
+    overflow: hidden; cursor: pointer; border: 2px solid transparent;
+    transition: border-color .2s; background: var(--border);
+    flex-shrink: 0;
+  }
+  .thumb.active { border-color: var(--accent); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Sidebar */
+  .sidebar {}
+  .product-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); font-weight: 500; margin-bottom: 8px; }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 600; line-height: 1.25;
+    color: var(--brand); margin-bottom: 6px;
+  }
+  .product-name-bn { font-size: 18px; color: var(--muted); margin-bottom: 16px; font-weight: 300; }
+  .price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 20px; }
+  .price { font-size: 32px; font-weight: 500; color: var(--brand); }
+  .price-old { font-size: 18px; color: var(--muted); text-decoration: line-through; }
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+  .product-desc { font-size: 15px; line-height: 1.75; color: var(--muted); margin-bottom: 6px; }
+  .product-desc-bn { font-size: 14px; line-height: 1.8; color: var(--muted); margin-bottom: 20px; }
+  .feature-list { list-style: none; margin-bottom: 24px; }
+  .feature-list li { font-size: 14px; padding: 6px 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; color: var(--text); }
+  .feature-list li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+
+  .order-btn {
+    width: 100%; padding: 16px; font-size: 16px; font-weight: 500;
+    background: var(--brand); color: var(--white);
+    border: none; border-radius: var(--radius);
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    letter-spacing: .3px;
+    transition: background .2s, transform .1s;
+    margin-bottom: 10px;
+  }
+  .order-btn:hover { background: #2d2d4e; }
+  .order-btn:active { transform: scale(.98); }
+  .order-btn .bn { display: block; font-size: 13px; opacity: .8; font-weight: 300; }
+
+  .trust-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .trust-item { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+
+  /* ── OTHER PRODUCTS ── */
+  .other-section {
+    max-width: 1100px; margin: 0 auto;
+    padding: 0 5vw 60px;
+  }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 500;
+    color: var(--brand); margin-bottom: 4px;
+  }
+  .section-heading-bn { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .product-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    cursor: pointer; transition: box-shadow .2s, transform .2s;
+    text-decoration: none; color: inherit;
+  }
+  .product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .product-card img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--border); }
+  .card-body { padding: 12px 14px; }
+  .card-name { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .card-name-bn { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .card-price { font-size: 15px; font-weight: 500; color: var(--accent); }
+  .card-cta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* ── POPUP OVERLAY ── */
+  .overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.55); z-index: 200;
+    align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .overlay.open { display: flex; }
+  .popup {
+    background: var(--white); border-radius: 14px;
+    width: 100%; max-width: 480px;
+    max-height: 90vh; overflow-y: auto;
+    padding: 32px 28px; position: relative;
+  }
+  .popup-close {
+    position: absolute; top: 16px; right: 16px;
+    background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted);
+    line-height: 1;
+  }
+  .popup-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .popup-title-bn { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+
+  .form-group { margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--text); }
+  label span { color: var(--muted); font-weight: 300; font-size: 12px; }
+  input, textarea, select {
+    width: 100%; padding: 10px 14px; border: 1px solid var(--border);
+    border-radius: 8px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    background: var(--bg); color: var(--text);
+    transition: border-color .2s;
+  }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+
+  .qty-row { display: flex; align-items: center; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; width: fit-content; }
+  .qty-btn { width: 40px; height: 40px; border: none; background: var(--bg); font-size: 18px; cursor: pointer; font-family: inherit; color: var(--text); transition: background .15s; }
+  .qty-btn:hover { background: var(--accent-light); }
+  .qty-display { width: 48px; text-align: center; font-size: 16px; font-weight: 500; border: none; border-left: 1px solid var(--border); border-right: 1px solid var(--border); border-radius: 0; background: var(--white); }
+
+  .order-summary {
+    background: var(--accent-light); border-radius: 8px;
+    padding: 14px 16px; margin: 20px 0;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .summary-label { font-size: 13px; color: var(--muted); }
+  .summary-label .bn { display: block; font-size: 11px; }
+  .summary-total { font-size: 22px; font-weight: 600; color: var(--brand); }
+
+  .confirm-btn {
+    width: 100%; padding: 14px; font-size: 15px; font-weight: 500;
+    background: var(--accent); color: var(--white);
+    border: none; border-radius: 8px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: opacity .2s;
+  }
+  .confirm-btn:hover { opacity: .9; }
+
+  /* ── SUCCESS STATE ── */
+  .success-state { display: none; text-align: center; padding: 20px 0; }
+  .success-icon { font-size: 48px; margin-bottom: 12px; }
+  .success-title { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 6px; }
+  .success-msg { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* ── FOOTER ── */
+  footer { text-align: center; padding: 20px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     EDITABLE CONFIG — change product data here
+═══════════════════════════════════════════ -->
+<script>
+// ── LOGO ──────────────────────────────────────
+const LOGO_TEXT  = "Brand";       // your brand name
+const LOGO_HIGHLIGHT = "Shop";    // highlighted part (shown in gold)
+
+// ── MAIN PRODUCT ─────────────────────────────
+const PRODUCT = {
+  label:      "New Arrival",
+  label_bn:   "নতুন পণ্য",
+  name:       "Premium Product Name",
+  name_bn:    "প্রিমিয়াম পণ্যের নাম",
+  price:      1200,
+  price_old:  1500,        // set to 0 to hide
+  currency:   "৳",
+  desc_en:    "A short, compelling description of your product. Highlight the main benefit in one or two sentences that builds desire.",
+  desc_bn:    "আপনার পণ্যের একটি সংক্ষিপ্ত বিবরণ। মূল সুবিধাটি এক বা দুটি বাক্যে তুলে ধরুন।",
+  features:   ["100% original product", "Fast delivery across Bangladesh", "7-day return policy"],
+  badge:      "Best Seller",
+  // Replace src values with real image URLs
+  images: [
+    "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80",
+    "https://images.unsplash.com/photo-1526045612212-70caf35c14df?w=400&q=80",
+    "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&q=80",
+    "https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400&q=80",
+  ]
+};
+
+// ── OTHER PRODUCTS ────────────────────────────
+const OTHER_PRODUCTS = [
+  { id: "p2", name: "Product Two",   name_bn: "পণ্য দুই",   price: 800,  img: "https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=300&q=80" },
+  { id: "p3", name: "Product Three", name_bn: "পণ্য তিন",   price: 1500, img: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=300&q=80" },
+  { id: "p4", name: "Product Four",  name_bn: "পণ্য চার",   price: 950,  img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=80" },
+  { id: "p5", name: "Product Five",  name_bn: "পণ্য পাঁচ",  price: 2200, img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=300&q=80" },
+];
+
+// ── FOOTER ────────────────────────────────────
+const FOOTER_TEXT = "© 2024 BrandShop · Dhaka, Bangladesh";
+</script>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header>
+  <div class="logo" id="logo"></div>
+  <button class="header-cta" onclick="openPopup()">Order Now &nbsp;·&nbsp; অর্ডার করুন</button>
+</header>
+
+<!-- ═══════════ PRODUCT SECTION ═══════════ -->
+<section class="product-section">
+  <!-- Gallery -->
+  <div>
+    <div class="gallery-main" id="gallery-main">
+      <img id="main-img" src="" alt="Product"/>
+      <span class="badge" id="product-badge"></span>
+    </div>
+    <div class="gallery-thumbs" id="thumbs"></div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="product-label" id="prod-label"></div>
+    <h1 class="product-name" id="prod-name"></h1>
+    <div class="product-name-bn" id="prod-name-bn"></div>
+    <div class="price-row">
+      <span class="price" id="prod-price"></span>
+      <span class="price-old" id="prod-price-old"></span>
+    </div>
+    <div class="divider"></div>
+    <p class="product-desc" id="prod-desc"></p>
+    <p class="product-desc-bn" id="prod-desc-bn"></p>
+    <ul class="feature-list" id="prod-features"></ul>
+    <button class="order-btn" onclick="openPopup()">
+      Order Now
+      <span class="bn">এখনই অর্ডার করুন</span>
+    </button>
+    <div class="trust-row">
+      <span class="trust-item">🚚 Free delivery</span>
+      <span class="trust-item">✅ Cash on delivery</span>
+      <span class="trust-item">↩️ Easy return</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ OTHER PRODUCTS ═══════════ -->
+<section class="other-section">
+  <h2 class="section-heading">You might also like</h2>
+  <div class="section-heading-bn">আরও পণ্য দেখুন</div>
+  <div class="product-grid" id="other-grid"></div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer id="footer"></footer>
+
+<!-- ═══════════ ORDER POPUP ═══════════ -->
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="popup">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+
+    <!-- Order Form -->
+    <div id="order-form-section">
+      <h2 class="popup-title">Complete Your Order</h2>
+      <div class="popup-title-bn">আপনার অর্ডার সম্পন্ন করুন</div>
+
+      <div class="form-group">
+        <label>Full Name <span>/ আপনার নাম</span></label>
+        <input type="text" id="f-name" placeholder="e.g. Rahim Uddin / রহিম উদ্দিন"/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number <span>/ ফোন নম্বর</span></label>
+        <input type="tel" id="f-phone" placeholder="01XXXXXXXXX"/>
+      </div>
+      <div class="form-group">
+        <label>Delivery Address <span>/ ঠিকানা</span></label>
+        <textarea id="f-address" rows="2" placeholder="House, Road, Area, City / বাড়ি, রাস্তা, এলাকা, শহর"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Quantity <span>/ পরিমাণ</span></label>
+        <div class="qty-row">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <input type="text" class="qty-display" id="f-qty" value="1" readonly/>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+
+      <div class="order-summary">
+        <div>
+          <div class="summary-label">Total Amount <span class="bn">মোট মূল্য</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;" id="qty-breakdown"></div>
+        </div>
+        <div class="summary-total" id="popup-total"></div>
+      </div>
+
+      <button class="confirm-btn" onclick="confirmOrder()">
+        ✓ &nbsp; Confirm Order &nbsp;·&nbsp; অর্ডার নিশ্চিত করুন
+      </button>
+    </div>
+
+    <!-- Success State -->
+    <div class="success-state" id="success-state">
+      <div class="success-icon">🎉</div>
+      <h2 class="success-title">Order Received! / অর্ডার পেয়েছি!</h2>
+      <p class="success-msg">
+        Thank you! We will call you shortly to confirm your delivery.<br/>
+        <strong style="color:var(--muted)" id="success-detail"></strong><br/><br/>
+        ধন্যবাদ! আমরা শীঘ্রই আপনাকে কল করে ডেলিভারি নিশ্চিত করব।
+      </p>
+      <button class="confirm-btn" style="margin-top:20px;" onclick="closePopup()">Close &nbsp;·&nbsp; বন্ধ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ JS ═══════════ -->
+<script>
+// ── Render logo ──
+document.getElementById('logo').innerHTML = LOGO_TEXT + '<span>' + LOGO_HIGHLIGHT + '</span>';
+
+// ── Render product ──
+let currentProduct = PRODUCT;
+
+function renderProduct(p) {
+  currentProduct = p;
+  document.title = p.name;
+  document.getElementById('product-badge').textContent = p.badge || '';
+  document.getElementById('prod-label').textContent = (p.label||'') + (p.label_bn ? ' · ' + p.label_bn : '');
+  document.getElementById('prod-name').textContent = p.name;
+  document.getElementById('prod-name-bn').textContent = p.name_bn || '';
+  document.getElementById('prod-price').textContent = p.currency + ' ' + p.price.toLocaleString();
+  const oldEl = document.getElementById('prod-price-old');
+  oldEl.textContent = p.price_old ? p.currency + ' ' + p.price_old.toLocaleString() : '';
+  document.getElementById('prod-desc').textContent = p.desc_en || '';
+  document.getElementById('prod-desc-bn').textContent = p.desc_bn || '';
+
+  const fl = document.getElementById('prod-features');
+  fl.innerHTML = '';
+  (p.features || []).forEach(f => {
+    const li = document.createElement('li');
+    li.textContent = f;
+    fl.appendChild(li);
+  });
+
+  // gallery
+  const imgs = p.images || [p.img];
+  document.getElementById('main-img').src = imgs[0];
+  const thumbs = document.getElementById('thumbs');
+  thumbs.innerHTML = '';
+  imgs.forEach((src, i) => {
+    const d = document.createElement('div');
+    d.className = 'thumb' + (i===0?' active':'');
+    d.innerHTML = '<img src="'+src+'" alt=""/>';
+    d.onclick = () => {
+      document.getElementById('main-img').src = src;
+      document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+      d.classList.add('active');
+    };
+    thumbs.appendChild(d);
+  });
+
+  updatePopupTotal();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── Render other products ──
+const grid = document.getElementById('other-grid');
+OTHER_PRODUCTS.forEach(p => {
+  const card = document.createElement('div');
+  card.className = 'product-card';
+  card.innerHTML = `
+    <img src="${p.img}" alt="${p.name}"/>
+    <div class="card-body">
+      <div class="card-name">${p.name}</div>
+      <div class="card-name-bn">${p.name_bn}</div>
+      <div class="card-price">৳ ${p.price.toLocaleString()}</div>
+      <div class="card-cta">Tap to view →</div>
+    </div>`;
+  card.onclick = () => {
+    const full = {
+      label: 'Featured', label_bn: 'বৈশিষ্ট্যযুক্ত',
+      name: p.name, name_bn: p.name_bn,
+      price: p.price, price_old: 0,
+      currency: '৳',
+      desc_en: 'Discover this amazing product. Great quality at an affordable price.',
+      desc_bn: 'এই অসাধারণ পণ্যটি আবিষ্কার করুন। সাশ্রয়ী মূল্যে উৎকৃষ্ট মান।',
+      features: ['100% original product', 'Fast delivery', 'Cash on delivery'],
+      badge: '',
+      images: [p.img]
+    };
+    renderProduct(full);
+  };
+  grid.appendChild(card);
+});
+
+// ── Footer ──
+document.getElementById('footer').textContent = FOOTER_TEXT;
+
+// ── Popup ──
+let qty = 1;
+
+function updatePopupTotal() {
+  const p = currentProduct;
+  const total = p.price * qty;
+  document.getElementById('popup-total').textContent = p.currency + ' ' + total.toLocaleString();
+  document.getElementById('qty-breakdown').textContent = qty + ' × ' + p.currency + ' ' + p.price.toLocaleString();
+}
+
+function changeQty(delta) {
+  qty = Math.max(1, qty + delta);
+  document.getElementById('f-qty').value = qty;
+  updatePopupTotal();
+}
+
+function openPopup() {
+  qty = 1;
+  document.getElementById('f-qty').value = 1;
+  updatePopupTotal();
+  document.getElementById('order-form-section').style.display = 'block';
+  document.getElementById('success-state').style.display = 'none';
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePopup() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  // Reset fields
+  ['f-name','f-phone','f-address'].forEach(id => document.getElementById(id).value = '');
+  qty = 1;
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('overlay')) closePopup();
+}
+
+function confirmOrder() {
+  const name    = document.getElementById('f-name').value.trim();
+  const phone   = document.getElementById('f-phone').value.trim();
+  const address = document.getElementById('f-address').value.trim();
+  if (!name || !phone || !address) {
+    alert('Please fill in all fields.\nসমস্ত তথ্য পূরণ করুন।');
+    return;
+  }
+  const total = currentProduct.currency + ' ' + (currentProduct.price * qty).toLocaleString();
+  document.getElementById('success-detail').textContent =
+    name + ' · ' + phone + ' · ' + qty + ' item(s) · ' + total;
+  document.getElementById('order-form-section').style.display = 'none';
+  document.getElementById('success-state').style.display = 'block';
+}
+
+// ── Initial render ──
+renderProduct(PRODUCT);
+</script>
+</body>
+</html>
